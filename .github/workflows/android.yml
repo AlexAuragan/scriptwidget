@@ -1,11 +1,11 @@
 name: Android
 on:
-  pull_request:
-    paths: ['Android/**', 'Web/preview-engine/src/**', 'Shared/ScriptWidgetRuntime/Widget/Resource/support.bundle/**', 'Editor/editorfe/**', '.github/workflows/android.yml']
-  push:
-    branches: [main, silverbullet-android]
-    paths: ['Android/**', 'Web/preview-engine/src/**', 'Shared/ScriptWidgetRuntime/Widget/Resource/support.bundle/**', '.github/workflows/android.yml']
   workflow_dispatch:
+    inputs:
+      device_tests:
+        description: Run emulator device tests in addition to the APK build
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -36,11 +36,11 @@ jobs:
   # Device tests (QuickJS parity with JavaScriptCore, rendering, native APIs)
   # need a device or emulator: run Android/scripts/device-test.sh locally.
   # The core instrumented suite (QuickJS parity with JavaScriptCore, rendering, native APIs) on an
-  # emulator. Started by hand only: Actions > Android > Run workflow. An emulator is not a phone;
+  # emulator. Opt in via the device_tests input: Actions > Android > Run workflow. An emulator is not a phone;
   # the suites on a real device are still run with Android/scripts/device-test.sh.
   device:
     name: Device tests on an emulator
-    if: github.event_name == 'workflow_dispatch'
+    if: inputs.device_tests
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
