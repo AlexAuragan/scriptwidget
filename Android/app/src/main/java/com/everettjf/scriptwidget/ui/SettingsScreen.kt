@@ -99,7 +99,7 @@ fun SettingsScreen(navigation: NavController) {
             ListItem(headlineContent = { Text("Automation") }, supportingContent = { Text("Let Tasker and similar apps run a package's actions or redraw its widgets. Off by default.") },
                 modifier = Modifier.clickable { navigation.navigate("automation") })
             Section("Data")
-            ListItem(headlineContent = { Text("System Access") }, supportingContent = { Text("Location, calendars, photos, notifications and connected services that widgets may read.") },
+            ListItem(headlineContent = { Text("System Access") }, supportingContent = { Text("Photos, notifications and connected services that widgets may read.") },
                 modifier = Modifier.clickable { navigation.navigate("system-access") })
             ListItem(headlineContent = { Text("Data Source Plugins") }, supportingContent = { Text("Declarative HTTPS connectors that widgets call with \$dataSource.") },
                 modifier = Modifier.clickable { navigation.navigate("plugins") })
