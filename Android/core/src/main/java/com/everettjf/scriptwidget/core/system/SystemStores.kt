@@ -71,7 +71,7 @@ class SystemStores private constructor(context: Context, notificationReceiver: C
     val cloud = CloudJsonModule(cloudStore)
 
     /** The modules to pass to `WidgetRuntime(context, extraModules)`. */
-    val modules: List<NativeModule> = listOf(location, calendar, photos, notifications, services, health, weather, alarms, documents, contacts, music, maps, cloud, bluetooth, audioOutput)
+    val modules: List<NativeModule> = listOf(photos, notifications, services, weather, alarms, documents, contacts, maps, cloud, bluetooth, audioOutput)
 
     /**
      * Removes everything the Android 1.1 APIs keep for a deleted installation: its alarms and
