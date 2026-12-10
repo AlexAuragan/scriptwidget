@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ['Android/**', 'Web/preview-engine/src/**', 'Shared/ScriptWidgetRuntime/Widget/Resource/support.bundle/**', 'Editor/editorfe/**', '.github/workflows/android.yml']
   push:
-    branches: [main]
+    branches: [main, silverbullet-android]
     paths: ['Android/**', 'Web/preview-engine/src/**', 'Shared/ScriptWidgetRuntime/Widget/Resource/support.bundle/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
@@ -25,8 +25,14 @@ jobs:
           node Android/scripts/build-shared-js.mjs
           git diff --exit-code -- Android/core/src/main/assets/scriptwidget
       - name: Unit tests and a release build
-        run: ./gradlew :core:testDebugUnitTest :app:assembleRelease
+        run: ./gradlew :core:testDebugUnitTest :app:assembleFossRelease
         working-directory: Android
+      - name: Upload FOSS APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: scriptwidget-foss-apk
+          path: Android/app/build/outputs/apk/foss/release/*.apk
+          if-no-files-found: error
   # Device tests (QuickJS parity with JavaScriptCore, rendering, native APIs)
   # need a device or emulator: run Android/scripts/device-test.sh locally.
   # The core instrumented suite (QuickJS parity with JavaScriptCore, rendering, native APIs) on an
